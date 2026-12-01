@@ -1656,7 +1656,7 @@ End Function
         (0.25, [reject the null \ #text(weight: "bold", fill: topic.stats)[significant]]),
         (0.75, [fail to reject the null \ #text(weight: "bold", fill: topic.stats)[not significant]]),
       ),
-      caption: [p works like a percentage:\ 0.05 = 5% to see this or more extreme],
+      caption: [p works like a percentage:\ 0.05 = 5% to see this or more extreme if null is true],
       height: 7.1em,
       note-gap: 0.9em,
     ),
