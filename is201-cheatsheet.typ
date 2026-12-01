@@ -1860,7 +1860,7 @@ for an ordered list (Numbers) -->
 <!-- Images -->
 <img src="images/unladen-swallow.jpg" alt="An unladen swallow.">
 
-<img src="images/african-swallow.jpg"
+<img src="google.images.com/african-swallow"
     alt="An African swallow carrying a coconut.">
 ```)
 #v(1em)
