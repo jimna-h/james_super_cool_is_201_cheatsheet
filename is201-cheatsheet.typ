@@ -1579,7 +1579,7 @@ End Function
 // `bands` are (from, to, fill) shaded strips behind the line, `notes` are
 // (pos, body) centered underneath, and `caption` is one centered line at
 // the bottom.
-#let stat-scale(ticks: (), bands: (), notes: (), caption: none, height: 5em) = block(width: 100%, height: height, {
+#let stat-scale(ticks: (), bands: (), notes: (), caption: none, height: 5em, note-gap: 0.65em) = block(width: 100%, height: height, {
   let y = 2em
   for (from, to, fill) in bands {
     place(top + left, dx: from * 100%, dy: y - 0.4em,
@@ -1592,7 +1592,7 @@ End Function
       align(center, text(size: 0.8em)[#label]))
   }
   for (pos, body) in notes {
-    place(top + center, dx: (pos - 0.5) * 100%, dy: y + 0.65em,
+    place(top + center, dx: (pos - 0.5) * 100%, dy: y + note-gap,
       align(center, text(size: 0.75em, hyphenate: false)[#body]))
   }
   if caption != none {
@@ -1615,7 +1615,7 @@ End Function
     align: (left + horizon, left + horizon, left + horizon),
     align(center, stat-head[test & use case]), align(center, stat-head[output]), align(center, stat-head[how to read it]),
 
-    stat-test("Correlation", [numeric – numeric \ (Pearson _r_ coefficient)]),
+    stat-test("Correlation", [measures relationship]),
     stat-out[r],
     stat-scale(
       ticks: ((0, [−1]), (0.5, [0]), (1, [1])),
@@ -1624,7 +1624,7 @@ End Function
       caption: [strength = distance from 0; sign = direction],
     ),
 
-    stat-test("Regression", [numeric – multi. numeric]),
+    stat-test("Regression", [prediction formula]),
     stat-out[R#super[2]],
     stat-scale(
       ticks: ((0, [0]), (0.7, [0.7]), (1, [1])),
@@ -1637,9 +1637,10 @@ End Function
     grid(columns: (auto, 0.5em), column-gutter: 0.6em,
       stroke: (x, y) => if x == 1 { (right: 1pt + luma(150), top: 1pt + luma(150), bottom: 1pt + luma(150)) },
       [
-        #stat-test("ANOVA", [numeric – mult. categorical])
+        #stat-test("T-test", [compare 2 means])
         #v(1em)
-        #stat-test("T-test", [numeric – 2 pair categorical])
+        #stat-test("ANOVA", [compare 3+ means])
+        
       ],
       [],
     ),
@@ -1656,23 +1657,24 @@ End Function
         (0.75, [fail to reject the null \ #text(weight: "bold", fill: topic.stats)[not significant]]),
       ),
       caption: [p works like a percentage:\ 0.05 = 5% to see this or more extreme],
-      height: 6.4em,
+      height: 7.1em,
+      note-gap: 0.9em,
     ),
   ),
   // side notes
-  block(width: 10em, height: 20em, stroke: (left: 1pt + topic.stats), inset: (left: 1em, y: 0.3em), text(size: 0.85em)[
-    #text(weight: "bold", fill: topic.stats)[Null Hypothesis] \
-    H#sub[0]: No x's are significant
-    #v(0.8em)
-    #text(weight: "bold", fill: topic.stats)[Alt Hypothesis] \
-    H#sub[A]: At least one x is significant
-    #v(1fr)
+  move(dx: 20pt, block(width: 12em, height: 20em, stroke: (left: 1pt + topic.stats), inset: (left: 1em, y: 0.3em), text(size: 0.85em)[
     #text(weight: "bold", fill: topic.stats)[Scientific Notation] \
     aE#text(weight: "bold", fill: topic.stats)[b] = a × 10#super[#text(weight: "bold", fill: topic.stats)[b]] \
     #v(0.3em)
     aE#text(weight: "bold", fill: topic.stats)[3] = a × 1000 (big) \
     aE#text(weight: "bold", fill: topic.stats)[−3] = a × 0.001 (small)
-  ]),
+    #v(1fr)
+    #text(weight: "bold", fill: topic.stats)[Null Hypothesis] \
+    H#sub[0]: No x's are significant
+    #v(0.8em)
+    #text(weight: "bold", fill: topic.stats)[Alt Hypothesis] \
+    H#sub[A]: At least one x is significant
+  ])),
 )
 ]
 
